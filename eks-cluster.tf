@@ -13,6 +13,8 @@ module "eks" {
 
   vpc_id = module.vpc.vpc_id
 
+  endpoint_public_access = "true"
+
   eks_managed_node_groups = {
 
     node_group = {
