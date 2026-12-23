@@ -7,6 +7,15 @@ module "eks" {
 
   enable_irsa = true
 
+  # Without these add-ons nodes never become Ready (no CNI), so node group creation fails.
+  addons = {
+    vpc-cni = {
+      before_compute = true
+    }
+    kube-proxy = {}
+    coredns    = {}
+  }
+
   tags = {
     cluster = "demo"
   }
