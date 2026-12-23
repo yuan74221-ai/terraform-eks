@@ -24,6 +24,8 @@ module "eks" {
 
   endpoint_public_access = "true"
 
+  enable_cluster_creator_admin_permissions = "true"
+
   eks_managed_node_groups = {
 
     node_group = {
